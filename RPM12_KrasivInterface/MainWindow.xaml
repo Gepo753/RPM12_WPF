@@ -1,0 +1,101 @@
+﻿<Window x:Class="RPM12_KrasivInterface.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RPM12_KrasivInterface"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Копировать" Command="ApplicationCommands.Copy"/>
+            <MenuItem Header="Вставить" Command="ApplicationCommands.Paste"/>
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Меню -->
+            <RowDefinition Height="*"/>
+            <!-- Основной контент -->
+            <RowDefinition Height="Auto"/>
+            <!-- Статусбар -->
+        </Grid.RowDefinitions>
+
+        <!-- 10. Меню -->
+        <Menu Grid.Row="0" Background="#F0F0F0">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Выход" Click="Exit_Click" ToolTip="Закрыть программу"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе" Click="Infa_Click" ToolTip="Информация о разработчике"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Основная рабочая область (разбита на 2 группы) -->
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <!-- Исходные данные -->
+                <ColumnDefinition Width="*"/>
+                <!-- Результат -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Группа 1: Исходные данные -->
+            <GroupBox Grid.Column="0" Header="Исходные данные" Margin="0,0,10,0" VerticalAlignment="Top">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Задача 1: Расстояние между точками" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <Label Content="x1:" Width="30"/>
+                        <TextBox x:Name="tbX1" Width="60" TextChanged="Input_TextChanged" ToolTip="Координата X первой точки"/>
+                        <Label Content="y1:" Width="30" Margin="10,0,0,0"/>
+                        <TextBox x:Name="tbY1" Width="60" TextChanged="Input_TextChanged" ToolTip="Координата Y первой точки"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <Label Content="x2:" Width="30"/>
+                        <TextBox x:Name="tbX2" Width="60" TextChanged="Input_TextChanged" ToolTip="Координата X второй точки"/>
+                        <Label Content="y2:" Width="30" Margin="10,0,0,0"/>
+                        <TextBox x:Name="tbY2" Width="60" TextChanged="Input_TextChanged" ToolTip="Координата Y второй точки"/>
+                    </StackPanel>
+
+                    <Separator Margin="0,10"/>
+
+                    <TextBlock Text="Задача 2: Первая цифра трехзначного числа" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <Label Content="Число:" Width="50"/>
+                        <TextBox x:Name="tbChislo" Width="80" TextChanged="Input_TextChanged" ToolTip="Введите целое трехзначное число"/>
+                    </StackPanel>
+
+                    <Button x:Name="btnRaschet" Content="Рассчитать" Width="120" Height="30" Margin="0,20,0,0" Click="Calculate_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Группа 2: Результат -->
+            <GroupBox Grid.Column="1" Header="Результат" Margin="10,0,0,0" VerticalAlignment="Top">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Расстояние:" FontWeight="Bold"/>
+                    <TextBlock x:Name="tbResult1" Margin="0,5,0,15" FontSize="14" Foreground="DarkBlue"/>
+
+                    <TextBlock Text="Первая цифра (сотни):" FontWeight="Bold"/>
+                    <TextBlock x:Name="tbResult2" Margin="0,5,0,0" FontSize="14" Foreground="DarkBlue"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <!-- 11. Статусбар (3 элемента) -->
+        <StatusBar Grid.Row="2" Background="#E0E0E0">
+            <StatusBarItem>
+                <TextBlock Text="Задача: 12"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="tbDate" Text="Дата"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="tbTime" Text="Время"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
